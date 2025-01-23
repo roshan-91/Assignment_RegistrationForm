@@ -45,6 +45,20 @@ const BasicInfo = ({navigation}) => {
   };
 
   const handleValidation = () => {
+    if (
+      !firstName ||
+      !lastName ||
+      !email ||
+      !password ||
+      !confirmPassword ||
+      !phoneNumber
+    ) {
+      Alert.alert(
+        'Validation Error',
+        'Please fill out all required fields correctly.',
+      );
+      return;
+    }
     const {firstName, lastName, email, phoneNumber, password, confirmPassword} =
       form;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -80,7 +94,7 @@ const BasicInfo = ({navigation}) => {
       );
       return false;
     }
-    if (password !== confirmPassword) {
+    if (!confirmPassword || password !== confirmPassword) {
       Alert.alert('Validation Error', 'Passwords do not match.');
       return false;
     }
