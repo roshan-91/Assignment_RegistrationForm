@@ -8,7 +8,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
-import CustomHeader from '../../Components/CustomHeaderComponent';
+import CustomHeader from '../Components/CustomHeaderComponent';
 import {Picker} from '@react-native-picker/picker';
 
 const ProfessionalInfo = ({navigation}) => {

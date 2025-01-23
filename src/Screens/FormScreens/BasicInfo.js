@@ -45,6 +45,8 @@ const BasicInfo = ({navigation}) => {
   };
 
   const handleValidation = () => {
+    const {firstName, lastName, email, phoneNumber, password, confirmPassword} =
+      form;
     if (
       !firstName ||
       !lastName ||
@@ -57,10 +59,9 @@ const BasicInfo = ({navigation}) => {
         'Validation Error',
         'Please fill out all required fields correctly.',
       );
-      return;
+      return false;
     }
-    const {firstName, lastName, email, phoneNumber, password, confirmPassword} =
-      form;
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const passwordRegex =
       /^(?=.*[0-9])(?=.*[!@#$%^&*])(?=.*[a-zA-Z])[a-zA-Z0-9!@#$%^&*]{6,}$/;
@@ -105,6 +106,7 @@ const BasicInfo = ({navigation}) => {
     if (handleValidation()) {
       navigation.navigate('ProfessionalInfo');
     }
+    // navigation.navigate('ProfessionalInfo');
   };
 
   return (

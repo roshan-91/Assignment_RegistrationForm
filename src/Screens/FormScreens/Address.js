@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   Alert,
 } from 'react-native';
-import CustomHeader from '../../Components/CustomHeaderComponent';
+import CustomHeader from '../Components/CustomHeaderComponent';
 import {Picker} from '@react-native-picker/picker';
 import Icon from 'react-native-vector-icons/FontAwesome';
 
