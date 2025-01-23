@@ -1,14 +1,24 @@
 import React from 'react';
-import { View, Text} from 'react-native';
 
 
+import { NavigationContainer } from '@react-navigation/native';
+import {createNativeStackNavigator} from "@react-navigation/native-stack"
+import BasicInfo from './src/Screens/BasicInfo';
+import ProfessionalInfo from './src/Screens/ProfessionalInfo';
+import Address from './src/Screens/Address';
+
+const Stack = createNativeStackNavigator();
 
 const App = () => {
-return(
-  <View><Text>
-    App</Text></View>
-)
-  
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="BasicInfo" screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="BasicInfo" component={BasicInfo} />
+        <Stack.Screen name="ProfessionalInfo" component={ProfessionalInfo} />
+        <Stack.Screen name="Address" component={Address}  />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
 };
 
 export default App;
