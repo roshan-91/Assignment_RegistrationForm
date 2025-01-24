@@ -62,7 +62,6 @@ const ProfessionalInfo = ({navigation}) => {
   };
 
   const handleBackPress = () => {
-    console.log('Back button pressed');
     navigation.goBack();
   };
   return (
